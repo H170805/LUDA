@@ -149,7 +149,7 @@
       if (firstName) document.getElementById("greeting").textContent = "Добро пожаловать, " + firstName;
     }
     let selectedPlan = "month";
-    const planNames = {month:"1 месяц — 99 ₽", "3months":"3 месяца — 250 ₽", year:"12 месяцев — 1 499 ₽"};
+    const planNames = {month:"1 месяц — 99 ₽", "3months":"3 месяца — 250 ₽", year:"12 месяцев — 1 000 ₽"};
     function showPage(id) {
       document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p.id === id));
       document.querySelectorAll(".nav").forEach(n => n.classList.toggle("active", n.dataset.page === id || (id === "guide" && n.dataset.page === "support")));
