@@ -113,70 +113,78 @@
       <div class="greeting">Быстрый старт</div>
       <h1>Инструкция по подключению</h1>
       <div class="hero">
-        <div class="hero-label">LUDA VPN · AmneziaWG</div>
+        <div class="hero-label">LUDA VPN · Happ</div>
         <h2>Подключение за несколько шагов</h2>
-        <p>Вам понадобятся приложение AmneziaWG и персональный файл конфигурации от LUDA VPN.</p>
+        <p>Установите Happ и добавьте персональную ссылку или QR-код, который выдаст LUDA VPN.</p>
         <div class="hero-icon">📱</div>
       </div>
-      <div class="section-head"><h3>Перед началом</h3></div>
-      <div class="support-card"><div class="support-ico">1</div><div><b>Установите AmneziaWG</b><span>Скачивайте приложение только по официальным ссылкам ниже.</span></div></div>
-      <div class="support-card"><div class="support-ico">2</div><div><b>Получите файл от LUDA VPN</b><span>После активации подписки бот отправит персональный файл .conf или инструкцию по его получению.</span></div></div>
-      <div class="support-card"><div class="support-ico">3</div><div><b>Импортируйте конфигурацию</b><span>Добавьте файл в AmneziaWG и разрешите создание VPN-подключения, если устройство спросит.</span></div></div>
-      <div class="support-card"><div class="support-ico">4</div><div><b>Включите VPN</b><span>Нажмите переключатель рядом с добавленным подключением. Готово!</span></div></div>
-      <p class="note">Используйте именно AmneziaWG, а не обычный WireGuard: конфигурация LUDA VPN предназначена для протокола AmneziaWG.</p>
 
-      <div class="section-head"><h3>Выберите своё устройство</h3></div>
+      <div class="section-head"><h3>1. Установите Happ</h3></div>
+      <div class="status-card">
+        <p class="muted">Скачивайте приложение только с официального сайта Happ. Выберите свою платформу: Android, iPhone, Windows или macOS.</p>
+        <a class="primary" style="display:block;text-align:center;text-decoration:none;margin-top:12px" href="https://www.happ.su/main/ru" target="_blank" rel="noopener">Скачать Happ с официального сайта</a>
+      </div>
+
+      <div class="section-head"><h3>2. Получите данные LUDA VPN</h3></div>
+      <div class="support-card"><div class="support-ico">🔑</div><div><b>Персональная ссылка или QR-код</b><span>После активации доступа LUDA VPN предоставит данные для добавления подключения в Happ.</span></div></div>
+
+      <div class="section-head"><h3>3. Добавьте подключение в Happ</h3></div>
+      <div class="support-card"><div class="support-ico">1</div><div><b>Откройте Happ</b><span>На главном экране нажмите кнопку «+».</span></div></div>
+      <div class="support-card"><div class="support-ico">2</div><div><b>Выберите способ импорта</b><span>Можно вставить скопированную ссылку, открыть её из буфера обмена или отсканировать QR-код с другого экрана.</span></div></div>
+      <div class="support-card"><div class="support-ico">3</div><div><b>Добавьте конфигурацию</b><span>Дождитесь, пока подключение появится в списке серверов Happ.</span></div></div>
+      <div class="support-card"><div class="support-ico">4</div><div><b>Подключитесь</b><span>Выберите добавленный сервер и нажмите кнопку подключения. Если устройство запросит разрешение на VPN-подключение, подтвердите его.</span></div></div>
+
+      <div class="section-head"><h3>Подробно для вашего устройства</h3></div>
       <details class="faq" open>
         <summary>🤖 Android</summary>
-        <p><b>1.</b> Установите <a href="https://play.google.com/store/apps/details?id=org.amnezia.awg" target="_blank" rel="noopener">AmneziaWG из Google Play</a>.</p>
-        <p><b>2.</b> Сохраните полученный от LUDA VPN файл конфигурации .conf на телефон.</p>
-        <p><b>3.</b> Откройте AmneziaWG и нажмите «+».</p>
-        <p><b>4.</b> Выберите «Импорт из файла или архива» и найдите файл .conf (обычно он находится в папке «Загрузки»).</p>
-        <p><b>5.</b> Нажмите переключатель рядом с названием подключения. Дождитесь статуса «Подключено».</p>
+        <p><b>1.</b> Установите Happ по ссылке на официальном сайте.</p>
+        <p><b>2.</b> Откройте Happ и нажмите «+».</p>
+        <p><b>3.</b> Скопируйте персональную ссылку LUDA VPN, затем выберите добавление из буфера обмена. Либо нажмите добавление по QR-коду и отсканируйте код.</p>
+        <p><b>4.</b> Разрешите приложению создать VPN-подключение, если Android покажет системный запрос.</p>
+        <p><b>5.</b> Выберите сервер в списке и включите подключение.</p>
       </details>
       <details class="faq">
         <summary>🍎 iPhone (iOS)</summary>
-        <p><b>1.</b> Установите <a href="https://apps.apple.com/app/amneziawg/id6478942365" target="_blank" rel="noopener">AmneziaWG из App Store</a>.</p>
-        <p><b>2.</b> Сохраните файл .conf, который вы получили от LUDA VPN, в приложение «Файлы».</p>
-        <p><b>3.</b> Откройте файл и нажмите кнопку «Поделиться».</p>
-        <p><b>4.</b> В списке приложений выберите AmneziaWG. Если его не видно, нажмите «Ещё».</p>
-        <p><b>5.</b> Подтвердите импорт, затем включите переключатель рядом с новым подключением.</p>
+        <p><b>1.</b> Установите Happ из App Store по ссылке на официальном сайте.</p>
+        <p><b>2.</b> Откройте Happ и нажмите «+».</p>
+        <p><b>3.</b> Добавьте ссылку LUDA VPN из буфера обмена или импортируйте подключение по QR-коду.</p>
+        <p><b>4.</b> При первом подключении iPhone попросит разрешить добавление VPN-конфигурации. Нажмите «Разрешить» и подтвердите действие кодом или Face ID.</p>
+        <p><b>5.</b> Вернитесь в Happ, выберите сервер и включите подключение.</p>
       </details>
       <details class="faq">
         <summary>💻 Windows 10 / 11</summary>
-        <p><b>1.</b> Скачайте <a href="https://github.com/amnezia-vpn/amneziawg-windows-client/releases/latest" target="_blank" rel="noopener">AmneziaWG для Windows с официальной страницы релизов</a>. Для большинства современных компьютеров подходит версия x64.</p>
-        <p><b>2.</b> Запустите установщик и завершите установку.</p>
-        <p><b>3.</b> Сохраните файл .conf от LUDA VPN на компьютер.</p>
-        <p><b>4.</b> Откройте AmneziaWG и выберите «Добавить туннель» / импорт из файла.</p>
-        <p><b>5.</b> Выберите файл .conf, импортируйте его и нажмите «Подключить».</p>
+        <p><b>1.</b> Откройте официальный сайт Happ и скачайте версию для Windows.</p>
+        <p><b>2.</b> Установите и запустите приложение.</p>
+        <p><b>3.</b> Нажмите «+» и добавьте персональную ссылку LUDA VPN из буфера обмена. Если QR-код открыт на другом устройстве, можно использовать импорт по QR-коду.</p>
+        <p><b>4.</b> Выберите добавленный сервер и нажмите кнопку подключения.</p>
       </details>
       <details class="faq">
         <summary>🖥️ macOS</summary>
-        <p><b>1.</b> Установите <a href="https://apps.apple.com/app/amneziawg/id6478942365" target="_blank" rel="noopener">AmneziaWG из Mac App Store</a>.</p>
-        <p><b>2.</b> Сохраните файл .conf от LUDA VPN на Mac.</p>
-        <p><b>3.</b> Откройте AmneziaWG и выберите импорт туннеля из файла.</p>
-        <p><b>4.</b> Найдите файл .conf и нажмите «Импорт».</p>
-        <p><b>5.</b> Если macOS запросит разрешение на добавление VPN-конфигурации, подтвердите его. Затем выберите туннель и включите подключение.</p>
+        <p><b>1.</b> Перейдите на официальный сайт Happ и выберите версию для macOS.</p>
+        <p><b>2.</b> Установите и откройте приложение.</p>
+        <p><b>3.</b> Нажмите «+» и импортируйте персональную ссылку LUDA VPN из буфера обмена или по QR-коду.</p>
+        <p><b>4.</b> Выберите сервер и включите подключение. Если macOS запросит разрешение на VPN-конфигурацию, подтвердите его.</p>
       </details>
 
       <div class="section-head"><h3>Важно для безопасности</h3></div>
       <div class="status-card">
-        <p class="muted">• Не отправляйте свой файл .conf, QR-код или данные подключения посторонним — они дают доступ к вашему VPN.</p>
-        <p class="muted">• Не устанавливайте один и тот же профиль на несколько устройств, если LUDA VPN выдал отдельный файл для каждого устройства.</p>
-        <p class="muted">• Если вы потеряли файл или подозреваете, что он попал к посторонним, обратитесь в поддержку для перевыпуска доступа.</p>
+        <p class="muted">• Не пересылайте персональную ссылку, QR-код или данные подключения посторонним — они дают доступ к вашему VPN.</p>
+        <p class="muted">• Не публикуйте QR-код и не отправляйте его в общие чаты.</p>
+        <p class="muted">• Если ссылка потеряна или попала к посторонним, обратитесь в поддержку LUDA VPN.</p>
       </div>
+
       <div class="section-head"><h3>Не получилось подключиться?</h3></div>
       <details class="faq">
-        <summary>Профиль добавлен, но VPN не подключается</summary>
-        <p>Проверьте интернет-соединение, убедитесь, что включён именно профиль LUDA VPN, и попробуйте переключиться между Wi-Fi и мобильной сетью.</p>
+        <summary>Ссылка не добавляется</summary>
+        <p>Скопируйте ссылку полностью, без пробелов и переносов строк. Убедитесь, что используете актуальные данные LUDA VPN, затем повторите импорт через «+» в Happ.</p>
       </details>
       <details class="faq">
-        <summary>Приложение не принимает файл</summary>
-        <p>Проверьте, что файл имеет расширение .conf и предназначен для AmneziaWG. Не переименовывайте файл в .txt и не открывайте его для редактирования.</p>
+        <summary>Подключение добавлено, но не работает</summary>
+        <p>Проверьте, что интернет работает без Happ, отключите другие VPN-приложения и попробуйте переключиться между Wi-Fi и мобильной сетью.</p>
       </details>
       <details class="faq">
         <summary>Всё ещё не работает</summary>
-        <p>Напишите в <a href="https://t.me/luda_support" target="_blank" rel="noopener">@luda_support</a> и укажите модель устройства, систему и описание ошибки. Не прикладывайте сам файл конфигурации или QR-код.</p>
+        <p>Напишите в <a href="https://t.me/luda_support" target="_blank" rel="noopener">@luda_support</a>, укажите модель устройства и опишите ошибку. Не отправляйте в чат свою персональную ссылку или QR-код.</p>
       </details>
       <button class="primary" style="margin-top:16px" onclick="openSupport()">Написать в поддержку</button>
     </section>
