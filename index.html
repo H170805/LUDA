@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f6f8fc">
   <title>LUDA VPN</title>
-  <!-- LUDA Pages redeploy 2026-11-29 -->
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root { --bg:#f6f8fc; --card:#fff; --text:#172033; --muted:#718096; --line:#e7ebf3; --blue:#356dff; --purple:#7654f6; --green:#0caa70; }
@@ -31,29 +30,33 @@
     .feature-icon { width:34px;height:34px;border-radius:12px;background:#edf2ff;display:grid;place-items:center;font-size:17px;margin-bottom:12px; }
     .feature b { font-size:14px; display:block; margin-bottom:5px; }
     .feature span { font-size:12px; color:var(--muted); line-height:1.35; display:block; }
-    .plan { border:1px solid var(--line); background:var(--card); border-radius:18px; padding:16px; margin-bottom:10px; display:grid; grid-template-columns:minmax(0,1fr) 124px 22px; align-items:center; column-gap:12px; }
+    .plan { border:1px solid var(--line); background:var(--card); border-radius:18px; padding:16px; margin-bottom:10px; display:grid; grid-template-columns:minmax(0,1fr) 124px 22px; align-items:center; column-gap:12px; cursor:pointer; }
     .plan.selected { border:2px solid var(--blue); padding:15px; box-shadow:0 6px 20px #356dff12; }
     .plan > div:first-child { min-width:0; }
     .plan-name { font-weight:750; font-size:15px; } .plan-note { color:var(--muted); font-size:12px; margin-top:5px; }
     .price { display:block; width:124px; justify-self:end; font-weight:800; font-size:22px; white-space:nowrap; text-align:right; font-variant-numeric:tabular-nums; } .price small { font-size:12px; color:var(--muted); font-weight:500; }
     .radio { width:22px;height:22px;border-radius:50%;border:2px solid #c7d0e0; justify-self:end; }
     .selected .radio { border:6px solid var(--blue); }
-    .primary { width:100%; border:0; border-radius:15px; padding:16px; color:white; background:linear-gradient(100deg,var(--blue),var(--purple)); font-size:15px; font-weight:750; box-shadow:0 8px 18px #4f6fff24; }
-    .secondary { width:100%; border:1px solid var(--line); border-radius:15px; padding:14px; color:var(--text); background:#fff; font-size:14px; font-weight:700; }
+    .primary { width:100%; border:0; border-radius:15px; padding:16px; color:white; background:linear-gradient(100deg,var(--blue),var(--purple)); font-size:15px; font-weight:750; box-shadow:0 8px 18px #4f6fff24; cursor:pointer; }
+    .secondary { width:100%; border:1px solid var(--line); border-radius:15px; padding:14px; color:var(--text); background:#fff; font-size:14px; font-weight:700; cursor:pointer; }
     .note { font-size:12px; color:var(--muted); line-height:1.45; margin:12px 4px; }
     .status-card { background:#fff; border:1px solid var(--line); border-radius:20px; padding:18px; }
     .status-pill { display:inline-flex; gap:6px; align-items:center; background:#e8fbf3; color:var(--green); border-radius:30px; padding:7px 10px; font-size:12px; font-weight:750; }
+    .status-pill.inactive { background:#f1f5f9; color:var(--muted); }
     .status-title { font-size:20px; font-weight:800; margin:14px 0 6px; }
     .muted { color:var(--muted); font-size:13px; line-height:1.5; }
     .rowinfo { display:flex; justify-content:space-between; gap:12px; padding:13px 0; border-bottom:1px solid var(--line); font-size:13px; }
     .rowinfo:last-child { border-bottom:0; }
+    .key-box { margin-top:16px; padding:13px; border-radius:14px; background:#f6f8fc; border:1px solid var(--line); }
+    .key-label { font-size:12px; color:var(--muted); margin-bottom:6px; font-weight:600; }
+    .key-value { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; color:var(--text); word-break:break-all; max-height:68px; overflow:hidden; user-select:all; }
     .support-card { background:#fff; border:1px solid var(--line); border-radius:18px; padding:16px; margin-bottom:10px; display:flex; align-items:center; gap:12px; }
-    .support-ico { width:42px;height:42px;display:grid;place-items:center;background:#edf2ff;border-radius:14px;font-size:20px; }
-    .support-card b { display:block;font-size:14px;margin-bottom:4px; } .support-card span { color:var(--muted);font-size:12px; }
+    .support-ico { width:42px;height:42px;flex-shrink:0;display:grid;place-items:center;background:#edf2ff;border-radius:14px;font-size:20px; }
+    .support-card b { display:block;font-size:14px;margin-bottom:4px; } .support-card span { color:var(--muted);font-size:12px;line-height:1.4;display:block; }
     .faq { background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px;margin-top:10px;font-size:14px; }
     .faq summary { font-weight:650;cursor:pointer; } .faq p { color:var(--muted);font-size:13px;line-height:1.5;margin-bottom:0; }
     .bottom { position:fixed; z-index:5; bottom:0; left:50%; transform:translateX(-50%); width:min(560px,100%); padding:10px 14px calc(10px + env(safe-area-inset-bottom)); background:#ffffffed; backdrop-filter:blur(16px); border-top:1px solid var(--line); display:grid;grid-template-columns:repeat(4,1fr); gap:4px; }
-    .nav { border:0;background:transparent;color:#8290a7;font-size:11px;padding:7px 1px;display:flex;flex-direction:column;align-items:center;gap:5px;border-radius:12px; }
+    .nav { border:0;background:transparent;color:#8290a7;font-size:11px;padding:7px 1px;display:flex;flex-direction:column;align-items:center;gap:5px;border-radius:12px;cursor:pointer; }
     .nav .ico { font-size:20px; } .nav.active { color:var(--blue);font-weight:750;background:#edf2ff; }
     .page { display:none; } .page.active { display:block; }
     .toast { position:fixed;z-index:10;bottom:100px;left:20px;right:20px;max-width:520px;margin:auto;background:#172033;color:#fff;padding:13px 16px;border-radius:13px;font-size:13px;display:none;box-shadow:0 10px 30px #0002; }
@@ -70,16 +73,16 @@
       <div class="greeting" id="greeting">Добро пожаловать</div>
       <h1>Интернет без<br>лишних границ.</h1>
       <div class="hero">
-        <div class="hero-label">LUDA VPN · Просто и удобно</div>
+        <div class="hero-label">LUDA VPN · AmneziaVPN</div>
         <h2>Ваш интернет.<br>Ваши правила.</h2>
-        <p>Выберите тариф и управляйте подпиской в одном месте.</p>
+        <p>Выберите тариф и подключитесь через AmneziaVPN за пару минут.</p>
         <div class="hero-icon">🛡️</div>
       </div>
       <div class="section-head"><h3>Почему LUDA VPN</h3></div>
       <div class="feature-grid">
         <div class="feature"><div class="feature-icon">⚡</div><b>Высокая скорость</b><span>Комфортная работа и просмотр контента.</span></div>
         <div class="feature"><div class="feature-icon">🔒</div><b>Защита соединения</b><span>Больше приватности в публичных сетях.</span></div>
-        <div class="feature"><div class="feature-icon">📱</div><b>Просто подключить</b><span>Пошаговая инструкция для вашего устройства.</span></div>
+        <div class="feature"><div class="feature-icon">📱</div><b>AmneziaVPN</b><span>Работает на Android, iOS, Windows и macOS.</span></div>
         <div class="feature"><div class="feature-icon">💬</div><b>Поддержка</b><span>Помощь, когда она нужна.</span></div>
       </div>
       <div class="section-head"><h3>Выберите тариф</h3></div>
@@ -87,116 +90,118 @@
       <div class="plan" data-plan="3months" onclick="selectPlan('3months',this)"><div><div class="plan-name">3 месяца</div><div class="plan-note">Выгоднее при длительном использовании</div></div><div class="price">270 ₽</div><div class="radio"></div></div>
       <div class="plan" data-plan="year" onclick="selectPlan('year',this)"><div><div class="plan-name">12 месяцев</div><div class="plan-note">Самый выгодный вариант</div></div><div class="price">1 000 ₽</div><div class="radio"></div></div>
       <button class="primary" onclick="buySelected()">Продолжить</button>
-      <p class="note">Сейчас это демонстрационная версия: реальная оплата и выдача VPN-доступа ещё не подключены.</p>
+      <p class="note">Оплата через Platega. После оплаты ключ для AmneziaVPN появится во вкладке «Подписка».</p>
       <div style="text-align:center; padding:20px 0; line-height:2;">
-  <a href="privacy.html">Политика конфиденциальности</a><br>
-  <a href="terms.html">Пользовательское соглашение</a><br>
-  <a href="contacts.html">Контакты</a>
-</div>
+        <a href="privacy.html">Политика конфиденциальности</a><br>
+        <a href="terms.html">Пользовательское соглашение</a><br>
+        <a href="contacts.html">Контакты</a>
+      </div>
     </section>
 
     <section id="subscription" class="page">
       <div class="greeting">Личный кабинет</div><h1>Моя подписка</h1>
       <div class="status-card">
-        <span class="status-pill">● Демоверсия</span>
-        <div class="status-title">Подписка не активна</div>
-        <p class="muted">Когда подключим сервер и систему подписок, здесь появятся ваш тариф, срок действия и данные для подключения.</p>
-        <div class="rowinfo"><span>Тариф</span><b>—</b></div>
-        <div class="rowinfo"><span>Статус</span><b>Не активна</b></div>
-        <div class="rowinfo"><span>Действует до</span><b>—</b></div>
-        <button class="primary" style="margin-top:16px" onclick="showPage('home')">Выбрать тариф</button>
+        <span class="status-pill inactive" id="sub-pill">● Не активна</span>
+        <div class="status-title" id="sub-title">Подписка не активна</div>
+        <p class="muted" id="sub-desc">Оформите тариф на главной странице — здесь появятся срок действия и ваш ключ для AmneziaVPN.</p>
+        <div class="rowinfo"><span>Тариф</span><b id="sub-plan">—</b></div>
+        <div class="rowinfo"><span>Статус</span><b id="sub-status">Не активна</b></div>
+        <div class="rowinfo"><span>Действует до</span><b id="sub-expires">—</b></div>
+
+        <div class="key-box" id="key-box" style="display:none">
+          <div class="key-label">Ваш ключ для AmneziaVPN</div>
+          <div class="key-value" id="vpn-key-text"></div>
+          <button class="primary" style="margin-top:12px" onclick="copyVpnKey()">📋 Скопировать ключ</button>
+        </div>
+
+        <button class="primary" id="sub-buy-btn" style="margin-top:16px" onclick="showPage('home')">Выбрать тариф</button>
+        <button class="secondary" style="margin-top:10px" onclick="loadSubscription(true)">Обновить статус</button>
       </div>
-      <p class="note">Не показываем выдуманный статус: данные появятся после подключения базы данных и VPN-панели.</p>
     </section>
 
     <section id="guide" class="page">
       <div class="greeting">Быстрый старт</div>
-      <h1>Инструкция по подключению</h1>
+      <h1>Инструкция для AmneziaVPN</h1>
       <div class="hero">
-        <div class="hero-label">LUDA VPN · Happ</div>
-        <h2>Подключение за несколько шагов</h2>
-        <p>Установите Happ и добавьте персональную ссылку или QR-код, который выдаст LUDA VPN.</p>
+        <div class="hero-label">LUDA VPN · AmneziaVPN</div>
+        <h2>Подключение за 3 шага</h2>
+        <p>Скачайте AmneziaVPN, скопируйте свой ключ во вкладке «Подписка» и вставьте его в приложение.</p>
         <div class="hero-icon">📱</div>
       </div>
 
-      <div class="section-head"><h3>1. Установите Happ</h3></div>
+      <div class="section-head"><h3>1. Установите AmneziaVPN</h3></div>
       <div class="status-card">
-        <p class="muted">Скачивайте приложение только с официального сайта Happ. Выберите свою платформу: Android, iPhone, Windows или macOS.</p>
-        <a class="primary" style="display:block;text-align:center;text-decoration:none;margin-top:12px" href="https://www.happ.su/main/ru" target="_blank" rel="noopener">Скачать Happ с официального сайта</a>
+        <p class="muted">Скачайте официальное приложение AmneziaVPN для вашего устройства (Android, iPhone, Windows или macOS).</p>
+        <a class="primary" style="display:block;text-align:center;text-decoration:none;margin-top:12px" href="https://amnezia.org/ru/downloads" target="_blank" rel="noopener">Скачать AmneziaVPN</a>
       </div>
 
-      <div class="section-head"><h3>2. Получите данные LUDA VPN</h3></div>
-      <div class="support-card"><div class="support-ico">🔑</div><div><b>Персональная ссылка или QR-код</b><span>После активации доступа LUDA VPN предоставит данные для добавления подключения в Happ.</span></div></div>
+      <div class="section-head"><h3>2. Скопируйте ключ LUDA VPN</h3></div>
+      <div class="support-card"><div class="support-ico">🔑</div><div><b>Персональный ключ</b><span>После оплаты откройте вкладку «Подписка» и нажмите «Скопировать ключ».</span></div></div>
 
-      <div class="section-head"><h3>3. Добавьте подключение в Happ</h3></div>
-      <div class="support-card"><div class="support-ico">1</div><div><b>Откройте Happ</b><span>На главном экране нажмите кнопку «+».</span></div></div>
-      <div class="support-card"><div class="support-ico">2</div><div><b>Выберите способ импорта</b><span>Можно вставить скопированную ссылку, открыть её из буфера обмена или отсканировать QR-код с другого экрана.</span></div></div>
-      <div class="support-card"><div class="support-ico">3</div><div><b>Добавьте конфигурацию</b><span>Дождитесь, пока подключение появится в списке серверов Happ.</span></div></div>
-      <div class="support-card"><div class="support-ico">4</div><div><b>Подключитесь</b><span>Выберите добавленный сервер и нажмите кнопку подключения. Если устройство запросит разрешение на VPN-подключение, подтвердите его.</span></div></div>
+      <div class="section-head"><h3>3. Добавьте ключ в AmneziaVPN</h3></div>
+      <div class="support-card"><div class="support-ico">1</div><div><b>Откройте AmneziaVPN</b><span>На стартовом экране нажмите «Приступим» или кнопку «+» внизу экрана.</span></div></div>
+      <div class="support-card"><div class="support-ico">2</div><div><b>Выберите «Вставить ключ / конфиг»</b><span>Вставьте скопированный ключ LUDA VPN в поле ввода и нажмите «Продолжить».</span></div></div>
+      <div class="support-card"><div class="support-ico">3</div><div><b>Подтвердите добавление</b><span>Нажмите «Подключиться» — приложение сохранит профиль сервера.</span></div></div>
+      <div class="support-card"><div class="support-ico">4</div><div><b>Включите VPN</b><span>Нажмите большую круглую кнопку подключения и разрешите системе создать VPN-профиль.</span></div></div>
 
       <div class="section-head"><h3>Подробно для вашего устройства</h3></div>
       <details class="faq" open>
         <summary>🤖 Android</summary>
-        <p><b>1.</b> Установите Happ по ссылке на официальном сайте.</p>
-        <p><b>2.</b> Откройте Happ и нажмите «+».</p>
-        <p><b>3.</b> Скопируйте персональную ссылку LUDA VPN, затем выберите добавление из буфера обмена. Либо нажмите добавление по QR-коду и отсканируйте код.</p>
-        <p><b>4.</b> Разрешите приложению создать VPN-подключение, если Android покажет системный запрос.</p>
-        <p><b>5.</b> Выберите сервер в списке и включите подключение.</p>
+        <p><b>1.</b> Установите AmneziaVPN из Google Play или с официального сайта.</p>
+        <p><b>2.</b> Скопируйте ключ LUDA VPN во вкладке «Подписка».</p>
+        <p><b>3.</b> Откройте AmneziaVPN, нажмите «Приступим» (или «+») → «Вставить ключ» и вставьте скопированный текст.</p>
+        <p><b>4.</b> Нажмите «Подключиться» и разрешите запрос Android на создание VPN-подключения.</p>
       </details>
       <details class="faq">
         <summary>🍎 iPhone (iOS)</summary>
-        <p><b>1.</b> Установите Happ из App Store по ссылке на официальном сайте.</p>
-        <p><b>2.</b> Откройте Happ и нажмите «+».</p>
-        <p><b>3.</b> Добавьте ссылку LUDA VPN из буфера обмена или импортируйте подключение по QR-коду.</p>
-        <p><b>4.</b> При первом подключении iPhone попросит разрешить добавление VPN-конфигурации. Нажмите «Разрешить» и подтвердите действие кодом или Face ID.</p>
-        <p><b>5.</b> Вернитесь в Happ, выберите сервер и включите подключение.</p>
+        <p><b>1.</b> Установите AmneziaVPN из App Store.</p>
+        <p><b>2.</b> Скопируйте ключ LUDA VPN во вкладке «Подписка».</p>
+        <p><b>3.</b> Откройте AmneziaVPN, выберите «Приступим» (или «+») → «Вставить ключ».</p>
+        <p><b>4.</b> При первом включении iPhone попросит разрешить добавление VPN-конфигурации — нажмите «Разрешить» и подтвердите через Face ID или код-пароль.</p>
       </details>
       <details class="faq">
         <summary>💻 Windows 10 / 11</summary>
-        <p><b>1.</b> Откройте официальный сайт Happ и скачайте версию для Windows.</p>
-        <p><b>2.</b> Установите и запустите приложение.</p>
-        <p><b>3.</b> Нажмите «+» и добавьте персональную ссылку LUDA VPN из буфера обмена. Если QR-код открыт на другом устройстве, можно использовать импорт по QR-коду.</p>
-        <p><b>4.</b> Выберите добавленный сервер и нажмите кнопку подключения.</p>
+        <p><b>1.</b> Скачайте установщик AmneziaVPN для Windows с официального сайта и установите программу.</p>
+        <p><b>2.</b> Скопируйте ваш ключ LUDA VPN.</p>
+        <p><b>3.</b> Запустите AmneziaVPN, нажмите «Приступим» (или «+») → «Вставить ключ», вставьте ключ и нажмите «Подключиться».</p>
       </details>
       <details class="faq">
         <summary>🖥️ macOS</summary>
-        <p><b>1.</b> Перейдите на официальный сайт Happ и выберите версию для macOS.</p>
-        <p><b>2.</b> Установите и откройте приложение.</p>
-        <p><b>3.</b> Нажмите «+» и импортируйте персональную ссылку LUDA VPN из буфера обмена или по QR-коду.</p>
-        <p><b>4.</b> Выберите сервер и включите подключение. Если macOS запросит разрешение на VPN-конфигурацию, подтвердите его.</p>
+        <p><b>1.</b> Установите AmneziaVPN из App Store или с официального сайта.</p>
+        <p><b>2.</b> Скопируйте ключ LUDA VPN во вкладке «Подписка».</p>
+        <p><b>3.</b> Откройте AmneziaVPN, нажмите «Приступим» (или «+») → «Вставить ключ» и подтвердите добавление VPN-профиля в настройках macOS.</p>
       </details>
 
       <div class="section-head"><h3>Важно для безопасности</h3></div>
       <div class="status-card">
-        <p class="muted">• Не пересылайте персональную ссылку, QR-код или данные подключения посторонним — они дают доступ к вашему VPN.</p>
-        <p class="muted">• Не публикуйте QR-код и не отправляйте его в общие чаты.</p>
-        <p class="muted">• Если ссылка потеряна или попала к посторонним, обратитесь в поддержку LUDA VPN.</p>
+        <p class="muted">• Не пересылайте свой ключ посторонним — по нему можно подключиться к вашему тарифу.</p>
+        <p class="muted">• Если ключ перестал работать или попал в чужие руки, напишите в поддержку LUDA VPN.</p>
       </div>
 
       <div class="section-head"><h3>Не получилось подключиться?</h3></div>
       <details class="faq">
-        <summary>Ссылка не добавляется</summary>
-        <p>Скопируйте ссылку полностью, без пробелов и переносов строк. Убедитесь, что используете актуальные данные LUDA VPN, затем повторите импорт через «+» в Happ.</p>
+        <summary>AmneziaVPN пишет ошибку при вставке ключа</summary>
+        <p>Убедитесь, что ключ скопирован полностью без лишних пробелов с помощью кнопки «Скопировать ключ» во вкладке «Подписка».</p>
       </details>
       <details class="faq">
-        <summary>Подключение добавлено, но не работает</summary>
-        <p>Проверьте, что интернет работает без Happ, отключите другие VPN-приложения и попробуйте переключиться между Wi-Fi и мобильной сетью.</p>
+        <summary>Подключение включено, но сайты не открываются</summary>
+        <p>Отключите другие VPN-приложения, проверьте обычный интернет без VPN и попробуйте переключиться между Wi-Fi и мобильной сетью.</p>
       </details>
       <details class="faq">
         <summary>Всё ещё не работает</summary>
-        <p>Напишите в <a href="https://t.me/luda_support" target="_blank" rel="noopener">@luda_support</a>, укажите модель устройства и опишите ошибку. Не отправляйте в чат свою персональную ссылку или QR-код.</p>
+        <p>Напишите в <a href="https://t.me/luda_support" target="_blank" rel="noopener">@luda_support</a>, укажите модель устройства и приложите скриншот ошибки.</p>
       </details>
       <button class="primary" style="margin-top:16px" onclick="openSupport()">Написать в поддержку</button>
     </section>
 
     <section id="support" class="page">
       <div class="greeting">Мы на связи</div><h1>Поддержка</h1>
-      <p class="muted">Нужна помощь с тарифом или подключением? Напишите администратору.</p>
+      <p class="muted">Нужна помощь с оплатой или подключением AmneziaVPN? Напишите администратору.</p>
       <div class="support-card"><div class="support-ico">💬</div><div><b>Поддержка в Telegram</b><span id="support-name">@luda_support</span></div></div>
       <button class="primary" onclick="openSupport()">Написать в поддержку</button>
-      <details class="faq"><summary>Как купить подписку?</summary><p>Выберите один из тарифов на главной странице. Реальная оплата пока не включена.</p></details>
-      <details class="faq"><summary>Когда появится доступ?</summary><p>После настройки сервера, оплаты и автоматической выдачи персональной конфигурации.</p></details>
-      <details class="faq"><summary>Что делать, если нужна помощь с оплатой?</summary><p>Свяжитесь с поддержкой. Для платных покупок бот должен обрабатывать обращения по оплате.</p></details>
+      <details class="faq"><summary>Как купить подписку?</summary><p>Выберите тариф на главной странице и нажмите «Продолжить» для перехода к оплате через Platega.</p></details>
+      <details class="faq"><summary>Где взять ключ после оплаты?</summary><p>Откройте вкладку «Подписка» внизу экрана — там появится кнопка «Скопировать ключ» для AmneziaVPN.</p></details>
+      <details class="faq"><summary>Оплатил, но статус ещё не обновился</summary><p>Подождите 10–20 секунд и нажмите «Обновить статус» во вкладке «Подписка». Если не помогло — напишите в поддержку.</p></details>
     </section>
   </main>
 
@@ -207,127 +212,161 @@
     <button class="nav" data-page="support" onclick="showPage('support')"><span class="ico">☏</span>Поддержка</button>
   </nav>
   <div id="toast" class="toast"></div>
-<script>
-  const API_BASE = "https://ludavpn.xyz"; // замените на адрес вашего бэкенда, если API на другом поддомене/порту
-  const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-  let initDataStr = "";
 
-  if (tg) {
-    tg.ready();
-    tg.expand();
-    initDataStr = tg.initData || "";
-    const firstName = tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user.first_name : "";
-    if (firstName) {
-      document.getElementById("greeting").textContent = "Добро пожаловать, " + firstName;
-    }
-  }
+  <script>
+    const API_BASE = "https://ludavpn.xyz";
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    let initDataStr = "";
+    let currentVpnKey = "";
 
-  let selectedPlan = "month";
-  const planNames = {
-    month: "1 месяц — 99 ₽",
-    "3months": "3 месяца — 270 ₽",
-    year: "12 месяцев — 1 000 ₽"
-  };
-
-  function showPage(id) {
-    document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p.id === id));
-    document.querySelectorAll(".nav").forEach(n => n.classList.toggle("active", n.dataset.page === id));
-    if (id === "subscription") loadSubscription();
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
-
-  function selectPlan(id, el) {
-    selectedPlan = id;
-    document.querySelectorAll(".plan").forEach(p => {
-      if (p.dataset.plan) p.classList.toggle("selected", p.dataset.plan === id);
-    });
-    if (el && el.dataset.plan) selectedPlan = el.dataset.plan;
-  }
-
-  function toast(message) {
-    const el = document.getElementById("toast");
-    el.textContent = message;
-    el.style.display = "block";
-    clearTimeout(window.__toastTimer);
-    window.__toastTimer = setTimeout(() => { el.style.display = "none"; }, 3400);
-  }
-
-  async function loadSubscription() {
-    if (!initDataStr) return;
-    try {
-      const res = await fetch(`${API_BASE}/api/me?init_data=${encodeURIComponent(initDataStr)}`);
-      if (!res.ok) return;
-      const data = await res.json();
-
-      const card = document.querySelector("#subscription .status-card");
-      if (!card) return;
-
-      const pill = card.querySelector(".status-pill");
-      const title = card.querySelector(".status-title");
-      const desc = card.querySelector("p.muted");
-      const rows = card.querySelectorAll(".rowinfo b");
-
-      if (data.active) {
-        pill.textContent = "● Оплачено";
-        title.textContent = "Подписка оформлена";
-        desc.textContent = data.config_note;
-        if (rows[0]) rows[0].textContent = data.plan_title || "—";
-        if (rows[1]) rows[1].textContent = "Оплачена (ждём Remnawave)";
-        if (rows[2]) rows[2].textContent = data.expires_at || "—";
-      } else {
-        pill.textContent = "● Не активна";
-        title.textContent = "Подписка не активна";
-        desc.textContent = data.config_note;
-        if (rows[0]) rows[0].textContent = "—";
-        if (rows[1]) rows[1].textContent = "Не активна";
-        if (rows[2]) rows[2].textContent = "—";
+    if (tg) {
+      tg.ready();
+      tg.expand();
+      initDataStr = tg.initData || "";
+      const firstName = tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user.first_name : "";
+      if (firstName) {
+        document.getElementById("greeting").textContent = "Добро пожаловать, " + firstName;
       }
-    } catch (e) {
-      console.error("Ошибка загрузки подписки:", e);
-    }
-  }
-
-  async function buySelected() {
-    if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred("light");
-
-    if (!initDataStr) {
-      toast("Откройте приложение внутри Telegram для оформления оплаты.");
-      return;
     }
 
-    toast("Создаём счёт в Platega...");
-    try {
-      const res = await fetch(`${API_BASE}/api/payments/create`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          init_data: initDataStr,
-          plan_key: selectedPlan
-        })
+    let selectedPlan = "month";
+
+    function showPage(id) {
+      document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p.id === id));
+      document.querySelectorAll(".nav").forEach(n => n.classList.toggle("active", n.dataset.page === id));
+      if (id === "subscription") loadSubscription(false);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function selectPlan(id, el) {
+      selectedPlan = id;
+      document.querySelectorAll(".plan").forEach(p => {
+        if (p.dataset.plan) p.classList.toggle("selected", p.dataset.plan === id);
       });
-      const data = await res.json();
-      if (!res.ok || !data.pay_url) {
-        toast(data.detail || "Не удалось создать счёт");
+      if (el && el.dataset.plan) selectedPlan = el.dataset.plan;
+    }
+
+    function toast(message) {
+      const el = document.getElementById("toast");
+      el.textContent = message;
+      el.style.display = "block";
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => { el.style.display = "none"; }, 3200);
+    }
+
+    async function copyVpnKey() {
+      if (!currentVpnKey) {
+        toast("Ключ пока не выдан");
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(currentVpnKey);
+        if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred("success");
+        toast("Ключ скопирован! Вставьте его в AmneziaVPN.");
+      } catch (e) {
+        const area = document.createElement("textarea");
+        area.value = currentVpnKey;
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand("copy");
+        document.body.removeChild(area);
+        toast("Ключ скопирован!");
+      }
+    }
+
+    async function loadSubscription(manual) {
+      if (!initDataStr) return;
+      try {
+        const res = await fetch(`${API_BASE}/api/me?init_data=${encodeURIComponent(initDataStr)}`);
+        if (!res.ok) return;
+        const data = await res.json();
+
+        const pill = document.getElementById("sub-pill");
+        const title = document.getElementById("sub-title");
+        const desc = document.getElementById("sub-desc");
+        const planEl = document.getElementById("sub-plan");
+        const statusEl = document.getElementById("sub-status");
+        const expiresEl = document.getElementById("sub-expires");
+        const keyBox = document.getElementById("key-box");
+        const keyText = document.getElementById("vpn-key-text");
+        const buyBtn = document.getElementById("sub-buy-btn");
+
+        currentVpnKey = data.vpn_key || data.amnezia_config || data.sub_url || "";
+
+        if (data.active) {
+          pill.textContent = "● Активна";
+          pill.classList.remove("inactive");
+          title.textContent = "Подписка активна";
+          desc.textContent = data.config_note || "Скопируйте ключ ниже и вставьте его в AmneziaVPN.";
+          planEl.textContent = data.plan_title || "—";
+          statusEl.textContent = "Активна";
+          expiresEl.textContent = data.expires_at || "—";
+          buyBtn.textContent = "Продлить подписку";
+        } else {
+          pill.textContent = "● Не активна";
+          pill.classList.add("inactive");
+          title.textContent = "Подписка не активна";
+          desc.textContent = data.config_note || "Оформите тариф на главной странице — здесь появятся срок действия и ваш ключ для AmneziaVPN.";
+          planEl.textContent = "—";
+          statusEl.textContent = "Не активна";
+          expiresEl.textContent = "—";
+          buyBtn.textContent = "Выбрать тариф";
+        }
+
+        if (currentVpnKey) {
+          keyText.textContent = currentVpnKey;
+          keyBox.style.display = "block";
+        } else {
+          keyBox.style.display = "none";
+        }
+
+        if (manual) toast("Статус обновлён");
+      } catch (e) {
+        console.error("Ошибка загрузки подписки:", e);
+        if (manual) toast("Не удалось обновить статус");
+      }
+    }
+
+    async function buySelected() {
+      if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred("light");
+
+      if (!initDataStr) {
+        toast("Откройте приложение внутри Telegram для оформления оплаты.");
         return;
       }
 
-      if (tg && tg.openLink) {
-        tg.openLink(data.pay_url);
-      } else {
-        window.open(data.pay_url, "_blank", "noopener");
+      toast("Создаём счёт в Platega...");
+      try {
+        const res = await fetch(`${API_BASE}/api/payments/create`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            init_data: initDataStr,
+            plan_key: selectedPlan
+          })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.pay_url) {
+          toast(data.detail || "Не удалось создать счёт");
+          return;
+        }
+
+        if (tg && tg.openLink) {
+          tg.openLink(data.pay_url);
+        } else {
+          window.open(data.pay_url, "_blank", "noopener");
+        }
+      } catch (e) {
+        console.error(e);
+        toast("Ошибка сети при создании счёта");
       }
-    } catch (e) {
-      console.error(e);
-      toast("Ошибка сети при создании счёта");
     }
-  }
 
-  function openSupport() {
-    window.open("https://t.me/luda_support", "_blank");
-  }
+    function openSupport() {
+      window.open("https://t.me/luda_support", "_blank");
+    }
 
-  loadSubscription();
-</script>
-  
+    loadSubscription(false);
+  </script>
 </body>
 </html>
