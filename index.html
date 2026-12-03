@@ -207,39 +207,127 @@
     <button class="nav" data-page="support" onclick="showPage('support')"><span class="ico">☏</span>Поддержка</button>
   </nav>
   <div id="toast" class="toast"></div>
-  <script>
-    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-    if (tg) {
-      tg.ready(); tg.expand();
-      const firstName = tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user.first_name : "";
-      if (firstName) document.getElementById("greeting").textContent = "Добро пожаловать, " + firstName;
+<script>
+  const API_BASE = "https://ludavpn.xyz"; // замените на адрес вашего бэкенда, если API на другом поддомене/порту
+  const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+  let initDataStr = "";
+
+  if (tg) {
+    tg.ready();
+    tg.expand();
+    initDataStr = tg.initData || "";
+    const firstName = tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user.first_name : "";
+    if (firstName) {
+      document.getElementById("greeting").textContent = "Добро пожаловать, " + firstName;
     }
-    let selectedPlan = "month";
-    const planNames = {month:"1 месяц — 99 ₽", "3months":"3 месяца — 270 ₽", year:"12 месяцев — 1 000 ₽"};
-    function showPage(id) {
-      document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p.id === id));
-      document.querySelectorAll(".nav").forEach(n => n.classList.toggle("active", n.dataset.page === id || (id === "guide" && n.dataset.page === "support")));
-      window.scrollTo({top:0,behavior:"smooth"});
+  }
+
+  let selectedPlan = "month";
+  const planNames = {
+    month: "1 месяц — 99 ₽",
+    "3months": "3 месяца — 270 ₽",
+    year: "12 месяцев — 1 000 ₽"
+  };
+
+  function showPage(id) {
+    document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p.id === id));
+    document.querySelectorAll(".nav").forEach(n => n.classList.toggle("active", n.dataset.page === id));
+    if (id === "subscription") loadSubscription();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function selectPlan(id, el) {
+    selectedPlan = id;
+    document.querySelectorAll(".plan").forEach(p => {
+      if (p.dataset.plan) p.classList.toggle("selected", p.dataset.plan === id);
+    });
+    if (el && el.dataset.plan) selectedPlan = el.dataset.plan;
+  }
+
+  function toast(message) {
+    const el = document.getElementById("toast");
+    el.textContent = message;
+    el.style.display = "block";
+    clearTimeout(window.__toastTimer);
+    window.__toastTimer = setTimeout(() => { el.style.display = "none"; }, 3400);
+  }
+
+  async function loadSubscription() {
+    if (!initDataStr) return;
+    try {
+      const res = await fetch(`${API_BASE}/api/me?init_data=${encodeURIComponent(initDataStr)}`);
+      if (!res.ok) return;
+      const data = await res.json();
+
+      const card = document.querySelector("#subscription .status-card");
+      if (!card) return;
+
+      const pill = card.querySelector(".status-pill");
+      const title = card.querySelector(".status-title");
+      const desc = card.querySelector("p.muted");
+      const rows = card.querySelectorAll(".rowinfo b");
+
+      if (data.active) {
+        pill.textContent = "● Оплачено";
+        title.textContent = "Подписка оформлена";
+        desc.textContent = data.config_note;
+        if (rows[0]) rows[0].textContent = data.plan_title || "—";
+        if (rows[1]) rows[1].textContent = "Оплачена (ждём Remnawave)";
+        if (rows[2]) rows[2].textContent = data.expires_at || "—";
+      } else {
+        pill.textContent = "● Не активна";
+        title.textContent = "Подписка не активна";
+        desc.textContent = data.config_note;
+        if (rows[0]) rows[0].textContent = "—";
+        if (rows[1]) rows[1].textContent = "Не активна";
+        if (rows[2]) rows[2].textContent = "—";
+      }
+    } catch (e) {
+      console.error("Ошибка загрузки подписки:", e);
     }
-    function selectPlan(id, el) {
-      selectedPlan = id;
-      document.querySelectorAll(".plan").forEach(p => {
-        if (p.dataset.plan) p.classList.toggle("selected", p.dataset.plan === id);
+  }
+
+  async function buySelected() {
+    if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred("light");
+
+    if (!initDataStr) {
+      toast("Откройте приложение внутри Telegram для оформления оплаты.");
+      return;
+    }
+
+    toast("Создаём счёт в Platega...");
+    try {
+      const res = await fetch(`${API_BASE}/api/payments/create`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          init_data: initDataStr,
+          plan_key: selectedPlan
+        })
       });
-      if (el && el.dataset.plan) selectedPlan = el.dataset.plan;
+      const data = await res.json();
+      if (!res.ok || !data.pay_url) {
+        toast(data.detail || "Не удалось создать счёт");
+        return;
+      }
+
+      if (tg && tg.openLink) {
+        tg.openLink(data.pay_url);
+      } else {
+        window.open(data.pay_url, "_blank", "noopener");
+      }
+    } catch (e) {
+      console.error(e);
+      toast("Ошибка сети при создании счёта");
     }
-    function toast(message) {
-      const el = document.getElementById("toast"); el.textContent = message; el.style.display = "block";
-      setTimeout(() => el.style.display = "none", 3200);
-    }
-    function buySelected() {
-      toast("Вы выбрали: " + planNames[selectedPlan] + ". Оплата будет подключена на следующем этапе.");
-      if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred("light");
-    }
-    function openSupport() {
-  window.open("https://t.me/luda_support", "_blank");
-}
-  </script>
+  }
+
+  function openSupport() {
+    window.open("https://t.me/luda_support", "_blank");
+  }
+
+  loadSubscription();
+</script>
   
 </body>
 </html>
